@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { api, readSeat } from "@/lib/client";
+import { api, readSeat, withCurrentSearch } from "@/lib/client";
 import { getPack } from "@/lib/scenarios";
 
 type View = {
@@ -39,7 +39,7 @@ export default function PlayPage() {
     const data = await api<View>(`/api/sessions/${id}`, {}, seat?.token);
     if (seq !== loadSeq.current) return data;
     setView(data);
-    if (data.bothDone) router.replace(`/results/${id}`);
+    if (data.bothDone) router.replace(withCurrentSearch(`/results/${id}`));
     return data;
   }, [id, router]);
 

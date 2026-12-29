@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { PACKS } from "@/lib/scenarios";
-import { api, writeSeat } from "@/lib/client";
+import { api, withCurrentSearch, writeSeat } from "@/lib/client";
 
 export default function HomePage() {
   const router = useRouter();
@@ -23,7 +23,7 @@ export default function HomePage() {
         body: JSON.stringify({ name, startupName: startup, packId }),
       });
       writeSeat(created.id, { token: created.token, role: "a" });
-      router.push(`/play/${created.id}`);
+      router.push(withCurrentSearch(`/play/${created.id}`));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not start.");
       setBusy(false);

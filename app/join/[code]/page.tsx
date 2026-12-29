@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { api, readSeat, writeSeat } from "@/lib/client";
+import { api, readSeat, withCurrentSearch, writeSeat } from "@/lib/client";
 
 type Invite = {
   id: string;
@@ -30,7 +30,7 @@ export default function JoinPage() {
       .then((data) => {
         setInvite(data);
         const seat = readSeat(data.id);
-        if (seat) router.replace(`/play/${data.id}`);
+        if (seat) router.replace(withCurrentSearch(`/play/${data.id}`));
       })
       .catch((err: unknown) => setError(err instanceof Error ? err.message : "Invite not found."));
   }, [code, router]);
@@ -45,7 +45,7 @@ export default function JoinPage() {
         body: JSON.stringify({ name, inviteCode: invite.inviteCode }),
       });
       writeSeat(joined.id, { token: joined.token, role: "b" });
-      router.push(`/play/${joined.id}`);
+      router.push(withCurrentSearch(`/play/${joined.id}`));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not join.");
       setBusy(false);

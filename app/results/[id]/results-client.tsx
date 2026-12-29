@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { api, readSeat } from "@/lib/client";
+import { api, readSeat, withCurrentSearch } from "@/lib/client";
 
 type ResultScenario = {
   scenarioId: string;
@@ -40,6 +40,7 @@ type View = {
 export function ResultsClient({ id }: { id: string }) {
   const [view, setView] = useState<View | null>(null);
   const [error, setError] = useState("");
+  const [playHref, setPlayHref] = useState(`/play/${id}`);
 
   const load = useCallback(async () => {
     const seat = readSeat(id);
@@ -48,6 +49,7 @@ export function ResultsClient({ id }: { id: string }) {
   }, [id]);
 
   useEffect(() => {
+    setPlayHref(withCurrentSearch(`/play/${id}`));
     load().catch((err: unknown) => setError(err instanceof Error ? err.message : "Could not load."));
     const timer = setInterval(() => {
       load().catch(() => undefined);
@@ -126,7 +128,7 @@ export function ResultsClient({ id }: { id: string }) {
           <p className="kicker">CRASH REPORT</p>
           <h1>Not yet.</h1>
           <p className="prompt">Both founders have to finish before the reveal. This page refreshes on its own.</p>
-          <Link className="btn" href={`/play/${id}`}>Back to the test</Link>
+          <Link className="btn" href={playHref}>Back to the test</Link>
         </div>
       </main>
     );
