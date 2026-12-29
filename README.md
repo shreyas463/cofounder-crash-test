@@ -28,6 +28,16 @@ Source for the portfolio copy: [github.com/shreyas463/cofounder-crash-test](http
 
 There are two hand-written packs: **Seed Stage Meltdown** (10 scenarios) and **Hackathon Weekend** (8 scenarios). No accounts and no AI APIs.
 
+## Tests
+
+With the app running on port 3000:
+
+```bash
+npm run test:e2e
+```
+
+Set `BASE_URL` to run the same two-player flow against another host.
+
 ## Stack
 
 - Next.js App Router, React, and TypeScript
