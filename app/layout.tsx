@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { Anton, Barlow } from "next/font/google";
+import "./globals.css";
+
+const display = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-display",
+});
+
+const body = Barlow({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-body",
+});
+
+export const metadata: Metadata = {
+  title: "Cofounder Crash Test",
+  description: "Two founders. Ten disasters. Find out where you actually clash before you sign anything.",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <head>
+        <meta property="og:title" content="Cofounder Crash Test" />
+        <meta property="og:description" content="You think you're aligned. Prove it." />
+        <meta property="og:image" content="/og.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Cofounder Crash Test" />
+        <meta name="twitter:description" content="You think you're aligned. Prove it." />
+        <meta name="twitter:image" content="/og.jpg" />
+      </head>
+      <body className={`${display.variable} ${body.variable}`}>{children}</body>
+    </html>
+  );
+}
