@@ -55,7 +55,7 @@ export function ResultsClient({ id }: { id: string }) {
       load().catch(() => undefined);
     }, 2500);
     return () => clearInterval(timer);
-  }, [load]);
+  }, [id, load]);
 
   async function togglePrivacy(hideDetails: boolean) {
     const seat = readSeat(id);
