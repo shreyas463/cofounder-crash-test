@@ -28,6 +28,7 @@ export default function PlayPage() {
   const [phase, setPhase] = useState<"choice" | "predict">("choice");
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [inviteError, setInviteError] = useState("");
   const loadSeq = useRef(0);
 
   const token = typeof window === "undefined" ? null : readSeat(id)?.token ?? null;
@@ -83,10 +84,32 @@ export default function PlayPage() {
     }
   }
 
+  async function copyText(value: string) {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(value);
+      return;
+    }
+    const field = document.createElement("textarea");
+    field.value = value;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.left = "-9999px";
+    document.body.appendChild(field);
+    field.select();
+    const copiedOk = document.execCommand("copy");
+    field.remove();
+    if (!copiedOk) throw new Error("Could not copy the invite.");
+  }
+
   async function copyInvite() {
-    await navigator.clipboard.writeText(inviteUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    setInviteError("");
+    try {
+      await copyText(inviteUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setInviteError("Could not copy the invite. Select the link and copy it.");
+    }
   }
 
   async function shareInvite() {
@@ -207,9 +230,10 @@ export default function PlayPage() {
             <p>Send this to your cofounder. They play asynchronously.</p>
             <code>{inviteUrl}</code>
             <div className="row">
-              <button className="btn ghost" onClick={copyInvite}>{copied ? "Copied" : "Copy invite"}</button>
+              <button className="btn ghost" onClick={copyInvite}>            {copied ? "Copied" : "Copy invite"}</button>
               <button className="btn" onClick={shareInvite}>Share invite</button>
             </div>
+            {inviteError ? <p className="error">{inviteError}</p> : null}
           </div>
         ) : null}
         <p className="disclaimer">Playful crash report only. Not a binding decision.</p>
