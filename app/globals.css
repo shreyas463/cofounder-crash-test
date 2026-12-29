@@ -145,7 +145,7 @@ input[type="text"] {
 
 .scoreboard {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 8px;
   align-items: stretch;
   margin: 12px 0 16px;
@@ -157,13 +157,23 @@ input[type="text"] {
 }
 .corner.amber { border-color: rgba(240, 180, 41, 0.55); background: var(--amber-dim); }
 .corner.ice { border-color: rgba(94, 200, 255, 0.5); background: var(--ice-dim); text-align: right; }
-.corner .who { font-size: 0.72rem; letter-spacing: 0.14em; color: var(--muted); }
-.corner .name { font-family: var(--display); font-size: 1.35rem; letter-spacing: 0.04em; }
+.corner .who {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.corner .name {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
 .corner .pts { font-family: var(--display); font-size: 1.8rem; }
 .impact {
   display: grid;
   place-items: center;
-  min-width: 84px;
+  min-width: 64px;
   text-align: center;
 }
 .impact b { font-family: var(--display); font-size: 1.5rem; }
@@ -289,4 +299,8 @@ input[type="text"] {
 }
 @media (max-width: 719px) {
   h1 { font-size: 3.3rem; }
+  .corner { padding: 8px; }
+  .corner .who { font-size: 0.62rem; letter-spacing: 0.04em; }
+  .corner .name { font-size: 1.15rem; }
+  .impact { min-width: 56px; }
 }
