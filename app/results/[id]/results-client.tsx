@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import { api, readSeat, withCurrentSearch } from "@/lib/client";
 
 type ResultScenario = {
@@ -40,7 +40,7 @@ type View = {
 function CountUp({ value }: { value: number }) {
   const [shown, setShown] = useState(value);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShown(value);
       return;
