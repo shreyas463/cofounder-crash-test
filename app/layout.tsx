@@ -24,20 +24,22 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const origin = await requestOrigin();
+  const image = `${origin}/og.jpg`;
   return (
     <html lang="en">
       <head>
         <meta property="og:title" content="Cofounder Crash Test" />
         <meta property="og:description" content="You think you're aligned. Prove it." />
-        <meta property="og:image" content="/og.jpg" />
+        <meta property="og:image" content={image} />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Cofounder Crash Test" />
         <meta name="twitter:description" content="You think you're aligned. Prove it." />
-        <meta name="twitter:image" content="/og.jpg" />
+        <meta name="twitter:image" content={image} />
       </head>
       <body className={`${display.variable} ${body.variable}`}>{children}</body>
     </html>
