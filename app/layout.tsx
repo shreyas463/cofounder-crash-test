@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Anton, Barlow } from "next/font/google";
+import { requestOrigin } from "@/lib/origin";
 import "./globals.css";
 
 const display = Anton({
@@ -14,10 +15,14 @@ const body = Barlow({
   variable: "--font-body",
 });
 
-export const metadata: Metadata = {
-  title: "Cofounder Crash Test",
-  description: "Two founders. Ten disasters. Find out where you actually clash before you sign anything.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const origin = await requestOrigin();
+  return {
+    metadataBase: new URL(origin),
+    title: "Cofounder Crash Test",
+    description: "Two founders. Crash-test the hard calls before you sign anything.",
+  };
+}
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
