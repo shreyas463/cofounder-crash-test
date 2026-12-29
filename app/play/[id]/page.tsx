@@ -62,7 +62,7 @@ export default function PlayPage() {
   const partnerName = view?.you?.role === "b" ? view.playerA.name : view?.playerB?.name || "your partner";
   const inviteUrl = useMemo(() => {
     if (!view || typeof window === "undefined") return "";
-    return `${window.location.origin}/join/${view.inviteCode}`;
+    return `${window.location.origin}/join/${view.inviteCode}${window.location.search}`;
   }, [view]);
 
   async function submit(prediction: string) {
