@@ -37,6 +37,29 @@ type View = {
   } | null;
 };
 
+function CountUp({ value }: { value: number }) {
+  const [shown, setShown] = useState(value);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(value);
+      return;
+    }
+    setShown(0);
+    const start = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / 720);
+      setShown(Math.round(value * (1 - (1 - progress) ** 3)));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+
+  return <>{shown}%</>;
+}
+
 export function ResultsClient({ id }: { id: string }) {
   const [view, setView] = useState<View | null>(null);
   const [error, setError] = useState("");
@@ -162,16 +185,16 @@ export function ResultsClient({ id }: { id: string }) {
           </div>
         </div>
 
-        <section className="verdict">
+        <section className="verdict impact-in">
           <p className="kicker">VERDICT</p>
           <div className="stamp">{view.results.verdict}</div>
           <p className="prompt" style={{ marginTop: 10 }}>{view.results.verdictBlurb}</p>
         </section>
 
         <div className="scores">
-          <div><b>{view.results.alignment}%</b><span>ALIGNMENT</span></div>
-          <div><b>{view.results.mindA}%</b><span>{view.playerA.name.toUpperCase()} READ</span></div>
-          <div><b>{view.results.mindB}%</b><span>{view.playerB.name.toUpperCase()} READ</span></div>
+          <div><b><CountUp value={view.results.alignment} /></b><span>ALIGNMENT</span></div>
+          <div><b><CountUp value={view.results.mindA} /></b><span>{view.playerA.name.toUpperCase()} READ</span></div>
+          <div><b><CountUp value={view.results.mindB} /></b><span>{view.playerB.name.toUpperCase()} READ</span></div>
         </div>
 
         {view.you ? (
