@@ -4,7 +4,9 @@ Two people who might build a company together play through a fictional startup d
 
 One founder starts a test, sends an invite, and both play on their own phones. Answers stay private until both finish. The crash report shows alignment, how well each person predicted the other, a verdict, and the conversations to have before anyone signs anything.
 
-**Live URL:** not published yet. Replace this line with the public app URL after publish.
+**Live URL:** https://cofounder-crash-test.apps.grok.bot
+
+The published app is private until you change who can open it. A partner has to sign in before an invite link will open.
 
 Source for the portfolio copy: [github.com/shreyas463/cofounder-crash-test](https://github.com/shreyas463/cofounder-crash-test)
 
