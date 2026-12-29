@@ -100,57 +100,103 @@ export function ResultsClient({ id }: { id: string }) {
 
   async function downloadCard() {
     if (!view?.results || !view.playerB) return;
+    await document.fonts.ready;
     const canvas = document.createElement("canvas");
     canvas.width = 1200;
     canvas.height = 630;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    const display = "Anton, Impact, sans-serif";
+    const body = "Barlow, Segoe UI, sans-serif";
+    const fit = (text: string, maxWidth: number, start: number, family: string) => {
+      let size = start;
+      ctx.font = `${size}px ${family}`;
+      while (size > 18 && ctx.measureText(text).width > maxWidth) {
+        size -= 2;
+        ctx.font = `${size}px ${family}`;
+      }
+      return size;
+    };
+    const hazard = (y: number) => {
+      for (let x = 0; x < 1200; x += 48) {
+        ctx.fillStyle = "#f0b429";
+        ctx.fillRect(x, y, 24, 18);
+        ctx.fillStyle = "#111111";
+        ctx.fillRect(x + 24, y, 24, 18);
+      }
+    };
+
     ctx.fillStyle = "#07090c";
     ctx.fillRect(0, 0, 1200, 630);
+    hazard(0);
+    hazard(612);
+
     ctx.fillStyle = "#f0b429";
-    for (let x = 0; x < 1200; x += 48) ctx.fillRect(x, 0, 24, 18);
-    ctx.fillStyle = "#f0b429";
-    ctx.font = "22px sans-serif";
-    ctx.fillText("CRASH REPORT", 48, 62);
+    ctx.font = `28px ${display}`;
+    ctx.fillText("CRASH REPORT", 48, 68);
     ctx.fillStyle = "#a7b4c2";
-    ctx.fillText("COFOUNDER CRASH TEST", 860, 62);
-    ctx.strokeStyle = "#f0b429";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(48, 88, 470, 118);
-    ctx.strokeStyle = "#5ec8ff";
-    ctx.strokeRect(682, 88, 470, 118);
-    ctx.fillStyle = "#f0b429";
-    ctx.font = "18px sans-serif";
-    ctx.fillText("AMBER CORNER", 68, 122);
-    ctx.fillStyle = "#5ec8ff";
-    ctx.fillText("ICE CORNER", 702, 122);
+    ctx.font = `18px ${body}`;
+    ctx.textAlign = "right";
+    ctx.fillText(`NO. ${view.id.slice(0, 8).toUpperCase()}`, 1152, 66);
+    ctx.textAlign = "left";
+
+    const drawCorner = (x: number, label: string, name: string, color: string, fill: string) => {
+      ctx.fillStyle = fill;
+      ctx.fillRect(x, 92, 500, 128);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(x, 92, 500, 128);
+      ctx.fillStyle = color;
+      ctx.font = `18px ${body}`;
+      ctx.fillText(label, x + 22, 128);
+      ctx.fillStyle = "#f6f1e6";
+      const size = fit(name.toUpperCase(), 456, 46, display);
+      ctx.font = `${size}px ${display}`;
+      ctx.fillText(name.toUpperCase(), x + 22, 178);
+    };
+    drawCorner(48, "AMBER CORNER", view.playerA.name, "#f0b429", "#1a1208");
+    drawCorner(652, "ICE CORNER", view.playerB.name, "#5ec8ff", "#08141c");
     ctx.fillStyle = "#f6f1e6";
-    ctx.font = "40px sans-serif";
-    ctx.fillText(view.playerA.name.toUpperCase(), 68, 172);
-    ctx.fillText(view.playerB.name.toUpperCase(), 702, 172);
-    ctx.fillStyle = "#f6f1e6";
-    ctx.font = "28px sans-serif";
-    ctx.fillText("VS", 575, 158);
+    ctx.font = `32px ${display}`;
+    ctx.fillText("VS", 572, 168);
+
     ctx.fillStyle = "#f0b429";
-    ctx.font = "108px sans-serif";
-    ctx.fillText(`${view.results.alignment}%`, 48, 340);
+    ctx.font = `120px ${display}`;
+    ctx.fillText(`${view.results.alignment}%`, 48, 360);
     ctx.fillStyle = "#a7b4c2";
-    ctx.font = "22px sans-serif";
-    ctx.fillText("ALIGNMENT", 52, 374);
+    ctx.font = `20px ${body}`;
+    ctx.fillText("ALIGNMENT", 52, 392);
+
+    ctx.strokeStyle = "rgba(240, 180, 41, 0.7)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(360, 250, 792, 168);
+    ctx.fillStyle = "#f0b429";
+    ctx.font = `18px ${body}`;
+    ctx.fillText("VERDICT", 384, 282);
     ctx.fillStyle = "#f6f1e6";
-    ctx.font = "28px sans-serif";
-    ctx.fillText(`${view.results.mindA}%  ${view.playerA.name.toUpperCase()} READ`, 360, 300);
-    ctx.fillText(`${view.results.mindB}%  ${view.playerB.name.toUpperCase()} READ`, 360, 344);
-    ctx.font = "36px sans-serif";
-    ctx.fillText(view.results.verdict.toUpperCase(), 360, 400);
-    const clash = view.hideDetails && !view.you ? "DETAILS SEALED" : view.results.topClash || "NO CLASH";
+    const verdict = view.results.verdict.toUpperCase();
+    const verdictSize = fit(verdict, 744, 52, display);
+    ctx.font = `${verdictSize}px ${display}`;
+    ctx.fillText(verdict, 384, 338);
+    const reads = `${view.results.mindA}% ${view.playerA.name.toUpperCase()} READ   ·   ${view.results.mindB}% ${view.playerB.name.toUpperCase()} READ`;
+    const readSize = fit(reads, 744, 22, body);
+    ctx.fillStyle = "#e4dccb";
+    ctx.font = `${readSize}px ${body}`;
+    ctx.fillText(reads, 384, 384);
+
+    const clash = view.hideDetails && !view.you ? "DETAILS SEALED" : view.results.topClash ? view.results.topClash.toUpperCase() : "";
     ctx.fillStyle = "#d7c7a4";
-    ctx.font = "22px sans-serif";
-    ctx.fillText(`TOP CLASH  ${clash.toUpperCase()}`, 48, 470);
+    ctx.font = `22px ${body}`;
+    const clashLine = clash ? `TOP CLASH  ${clash}` : "NO CLASH";
+    const clashSize = fit(clashLine, 1104, 22, body);
+    ctx.font = `${clashSize}px ${body}`;
+    ctx.fillText(clashLine, 48, 470);
+
     ctx.fillStyle = "#a7b4c2";
-    ctx.fillText("COLLECTIBLE CRASH REPORT", 48, 530);
-    ctx.fillStyle = "#f0b429";
-    for (let x = 0; x < 1200; x += 48) ctx.fillRect(x, 612, 24, 18);
+    ctx.font = `18px ${body}`;
+    ctx.fillText("COLLECTIBLE CRASH REPORT  ·  COFOUNDER CRASH TEST", 48, 560);
+
     const link = document.createElement("a");
     link.download = "crash-report.png";
     link.href = canvas.toDataURL("image/png");
