@@ -83,7 +83,10 @@ export default function JoinPage() {
             {error ? <p className="error">{error}</p> : null}
           </div>
         ) : (
-          <p className="muted" style={{ marginTop: 16 }}>{error || "Loading the invite…"}</p>
+          <div className="status" style={{ marginTop: 16 }}>
+            <div className="pulse" />
+            <p className="muted">{error || "Loading the invite…"}</p>
+          </div>
         )}
         <p className="disclaimer">Playful crash report only. Not a binding decision.</p>
       </div>

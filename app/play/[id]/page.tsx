@@ -130,7 +130,13 @@ export default function PlayPage() {
     return (
       <main>
         <div className="hazard" />
-        <div className="shell"><p className="muted">{error || "Loading the sled…"}</p></div>
+        <div className="shell">
+          <div className="status">
+            <div className="pulse" />
+            <p className="kicker">CRASH TEST</p>
+            <p className="muted">{error || "Loading the sled…"}</p>
+          </div>
+        </div>
       </main>
     );
   }
@@ -140,6 +146,7 @@ export default function PlayPage() {
       <main>
         <div className="hazard" />
         <div className="shell stack">
+          <p className="kicker">SEAT CHECK</p>
           <h1>This seat is locked.</h1>
           <p className="prompt">Open the invite link on the phone that should play, or start a new crash test.</p>
           <Link className="btn" href="/">Start a crash test</Link>
@@ -177,7 +184,7 @@ export default function PlayPage() {
         <div className="bar"><i style={{ width: `${progress}%` }} /></div>
 
         {!youDone && scenario ? (
-          <section className="card" key={`${scenario.id}-${phase}`}>
+          <section className="card enter" key={`${scenario.id}-${phase}`}>
             <p className="kicker">SCENARIO {String(answered + 1).padStart(2, "0")} / {String(view.scenarioCount).padStart(2, "0")}</p>
             <h2 className="scenario-title">{scenario.title}</h2>
             <p className="prompt">{scenario.prompt}</p>
@@ -217,7 +224,7 @@ export default function PlayPage() {
             {error ? <p className="error">{error}</p> : null}
           </section>
         ) : (
-          <section className="card stack">
+          <section className="card stack wait-card">
             <p className="kicker">YOUR RUN IS IN</p>
             <h2 className="scenario-title">Hold the reveal.</h2>
             <p className="prompt">
@@ -227,6 +234,7 @@ export default function PlayPage() {
                   ? `${partnerName} still has scenarios left. The crash report unlocks when you both finish.`
                   : "Send the invite. You can finish first. They play on their own time."}
             </p>
+            <div className="meter" aria-hidden="true"><i /></div>
           </section>
         )}
 

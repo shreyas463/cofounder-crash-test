@@ -115,7 +115,13 @@ export function ResultsClient({ id }: { id: string }) {
     return (
       <main>
         <div className="hazard" />
-        <div className="shell"><p className="muted">{error || "Reading the wreckage…"}</p></div>
+        <div className="shell">
+          <div className="status">
+            <div className="pulse" />
+            <p className="kicker">CRASH REPORT</p>
+            <p className="muted">{error || "Reading the wreckage…"}</p>
+          </div>
+        </div>
       </main>
     );
   }
@@ -127,7 +133,10 @@ export function ResultsClient({ id }: { id: string }) {
         <div className="shell stack">
           <p className="kicker">CRASH REPORT</p>
           <h1>Not yet.</h1>
-          <p className="prompt">Both founders have to finish before the reveal. This page refreshes on its own.</p>
+          <div className="status wait-card">
+            <div className="meter" aria-hidden="true"><i /></div>
+            <p className="prompt">Both founders have to finish before the reveal. This page refreshes on its own.</p>
+          </div>
           <Link className="btn" href={playHref}>Back to the test</Link>
         </div>
       </main>
