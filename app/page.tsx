@@ -38,8 +38,11 @@ export default function HomePage() {
         <h1>You think you&apos;re aligned. Prove it.</h1>
         <div className="hero-visual">
           <img src="/hero.jpg" alt="Two crash-test founders colliding in office chairs" />
-          <span className="hero-tag amber">AMBER</span>
-          <span className="hero-tag ice">ICE</span>
+          <div className="hero-rail">
+            <span className="amber">Amber corner</span>
+            <span>Impact</span>
+            <span className="ice">Ice corner</span>
+          </div>
         </div>
         <div className="manifesto">
           <p>Most startups don&apos;t die from competition.</p>
