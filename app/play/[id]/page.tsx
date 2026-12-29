@@ -113,11 +113,17 @@ export default function PlayPage() {
   }
 
   async function shareInvite() {
-    if (navigator.share) {
-      await navigator.share({ title: "Cofounder Crash Test", text: "Crash-test our cofounder alignment.", url: inviteUrl });
+    setInviteError("");
+    if (!navigator.share) {
+      await copyInvite();
       return;
     }
-    await copyInvite();
+    try {
+      await navigator.share({ title: "Cofounder Crash Test", text: "Crash-test our cofounder alignment.", url: inviteUrl });
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      await copyInvite();
+    }
   }
 
   if (!view) {
@@ -230,7 +236,7 @@ export default function PlayPage() {
             <p>Send this to your cofounder. They play asynchronously.</p>
             <code>{inviteUrl}</code>
             <div className="row">
-              <button className="btn ghost" onClick={copyInvite}>            {copied ? "Copied" : "Copy invite"}</button>
+              <button className="btn ghost" onClick={copyInvite}>{copied ? "Copied" : "Copy invite"}</button>
               <button className="btn" onClick={shareInvite}>Share invite</button>
             </div>
             {inviteError ? <p className="error">{inviteError}</p> : null}
