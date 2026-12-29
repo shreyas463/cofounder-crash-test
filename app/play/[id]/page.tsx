@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { api, readSeat } from "@/lib/client";
@@ -28,12 +28,15 @@ export default function PlayPage() {
   const [phase, setPhase] = useState<"choice" | "predict">("choice");
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
+  const loadSeq = useRef(0);
 
   const token = typeof window === "undefined" ? null : readSeat(id)?.token ?? null;
 
   const load = useCallback(async () => {
+    const seq = ++loadSeq.current;
     const seat = readSeat(id);
     const data = await api<View>(`/api/sessions/${id}`, {}, seat?.token);
+    if (seq !== loadSeq.current) return data;
     setView(data);
     if (data.bothDone) router.replace(`/results/${id}`);
     return data;
@@ -41,11 +44,16 @@ export default function PlayPage() {
 
   useEffect(() => {
     load().catch((err: unknown) => setError(err instanceof Error ? err.message : "Could not load."));
+  }, [load]);
+
+  const waiting = Boolean(view?.you && Object.keys(view.you.answers).length >= (view?.scenarioCount ?? Infinity) && !view?.bothDone);
+
+  useEffect(() => {
     const timer = setInterval(() => {
       load().catch(() => undefined);
-    }, 2500);
+    }, waiting ? 800 : 2500);
     return () => clearInterval(timer);
-  }, [load]);
+  }, [load, waiting]);
 
   const pack = view ? getPack(view.packId) : undefined;
   const answered = view?.you ? Object.keys(view.you.answers).length : 0;
@@ -112,6 +120,7 @@ export default function PlayPage() {
   }
 
   const youDone = answered >= view.scenarioCount;
+  const partnerDone = view.you.role === "a" ? Boolean(view.playerB?.done) : view.playerA.done;
   const progress = Math.round((answered / Math.max(view.scenarioCount, 1)) * 100);
 
   return (
@@ -183,9 +192,11 @@ export default function PlayPage() {
             <p className="kicker">YOUR RUN IS IN</p>
             <h2 className="scenario-title">Hold the reveal.</h2>
             <p className="prompt">
-              {view.playerB
-                ? `${partnerName} still has scenarios left. The crash report unlocks when you both finish.`
-                : "Send the invite. You can finish first. They play on their own time."}
+              {view.bothDone || partnerDone
+                ? "Both runs are in. Opening the crash report."
+                : view.playerB
+                  ? `${partnerName} still has scenarios left. The crash report unlocks when you both finish.`
+                  : "Send the invite. You can finish first. They play on their own time."}
             </p>
           </section>
         )}
