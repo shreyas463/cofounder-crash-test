@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { api, readSeat } from "@/lib/client";
 
@@ -39,7 +40,6 @@ type View = {
 export function ResultsClient({ id }: { id: string }) {
   const [view, setView] = useState<View | null>(null);
   const [error, setError] = useState("");
-  const token = typeof window === "undefined" ? null : readSeat(id)?.token ?? null;
 
   const load = useCallback(async () => {
     const seat = readSeat(id);
@@ -126,7 +126,7 @@ export function ResultsClient({ id }: { id: string }) {
           <p className="kicker">CRASH REPORT</p>
           <h1>Not yet.</h1>
           <p className="prompt">Both founders have to finish before the reveal. This page refreshes on its own.</p>
-          <a className="btn" href={`/play/${id}`}>Back to the test</a>
+          <Link className="btn" href={`/play/${id}`}>Back to the test</Link>
         </div>
       </main>
     );
@@ -221,8 +221,8 @@ export function ResultsClient({ id }: { id: string }) {
         <div className="stack" style={{ marginTop: 16 }}>
           <button className="btn" onClick={shareX}>Share on X</button>
           <button className="btn ghost" onClick={downloadCard}>Download crash report</button>
-          <a className="btn ghost" href="/">Run another test</a>
-          <a className="btn ice" href="/">Try with someone else</a>
+          <Link className="btn ghost" href="/">Run another test</Link>
+          <Link className="btn ice" href="/">Try with someone else</Link>
         </div>
         <p className="disclaimer">Playful crash report only. Not a binding partnership decision.</p>
       </div>

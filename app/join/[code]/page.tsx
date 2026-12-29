@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { api, readSeat, writeSeat } from "@/lib/client";
 
@@ -66,7 +67,7 @@ export default function JoinPage() {
             {invite.playerBJoined ? (
               <>
                 <p>This seat is already taken{invite.playerBName ? ` by ${invite.playerBName}` : ""}.</p>
-                <a className="btn ghost" href={`/results/${invite.id}`}>See the crash report</a>
+                <Link className="btn ghost" href={`/results/${invite.id}`}>See the crash report</Link>
               </>
             ) : (
               <>

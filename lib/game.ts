@@ -68,7 +68,7 @@ export function roleForToken(session: SessionRow, token: string | null): PlayerR
   return null;
 }
 
-function countFor(answers: AnswerRow[], player: PlayerRole, total: number): PublicPlayer["answered"] {
+function countFor(answers: AnswerRow[], player: PlayerRole): PublicPlayer["answered"] {
   return answers.filter((row) => row.player === player).length;
 }
 
@@ -76,8 +76,8 @@ export async function viewSession(session: SessionRow, token: string | null): Pr
   const pack = getPack(session.pack_id);
   const total = pack?.scenarios.length ?? 0;
   const answers = await getAnswers(session.id);
-  const aCount = countFor(answers, "a", total);
-  const bCount = countFor(answers, "b", total);
+  const aCount = countFor(answers, "a");
+  const bCount = countFor(answers, "b");
   const aDone = total > 0 && aCount >= total;
   const bDone = Boolean(session.player_b_name) && total > 0 && bCount >= total;
   const bothDone = aDone && bDone;

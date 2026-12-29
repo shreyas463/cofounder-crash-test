@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { api, readSeat } from "@/lib/client";
 import { getPack } from "@/lib/scenarios";
@@ -104,7 +105,7 @@ export default function PlayPage() {
         <div className="shell stack">
           <h1>This seat is locked.</h1>
           <p className="prompt">Open the invite link on the phone that should play, or start a new crash test.</p>
-          <a className="btn" href="/">Start a crash test</a>
+          <Link className="btn" href="/">Start a crash test</Link>
         </div>
       </main>
     );
