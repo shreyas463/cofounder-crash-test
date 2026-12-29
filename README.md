@@ -1,37 +1,32 @@
 # Cofounder Crash Test
 
-Two founders play through a fictional startup disaster, then see where they actually clash.
+**You think you're aligned. Prove it.**
 
-**Play it:** [https://cofounder-crash-test.apps.grok.bot](https://cofounder-crash-test.apps.grok.bot)
+Two would-be cofounders play through a fictional startup disaster on their own phones. Each picks what they'd do and guesses what their partner picked. Then the crash report shows where you clash.
 
-One founder starts a test and sends an invite. Both play on their own phones. Answers stay hidden until both finish. The crash report shows alignment, how well each person read the other, a verdict, and what to talk about before anyone signs anything.
-
-## Screenshots
+**Play it:** [cofounder-crash-test.apps.grok.bot](https://cofounder-crash-test.apps.grok.bot)
 
 | Landing | Scenario | Crash report |
 | --- | --- | --- |
-| ![Landing page](docs/landing.png) | ![Scenario and invite](docs/scenario.png) | ![Crash report](docs/reveal.png) |
+| ![Landing](docs/landing.png) | ![Scenario](docs/scenario.png) | ![Crash report](docs/reveal.png) |
 
-## How it plays
+## How it works
 
-1. Founder A enters a name, an optional startup name, and a pack.
-2. A shares the invite link and can start right away.
-3. Each scenario is two private taps: your call, then what you think your partner picked.
-4. The crash report unlocks when both founders finish.
+1. Start a test and send the invite link to your partner.
+2. For each scenario, choose your move and predict theirs. Answers stay private.
+3. When both finish, get your alignment score, mind-reading score, verdict, and a checklist of things to talk through.
+4. Share the report on X or hide the detailed answers.
 
-Packs: **Seed Stage Meltdown** (10 scenarios) and **Hackathon Weekend** (8 scenarios).
+## Stack
+
+Next.js (App Router), React, TypeScript, Postgres (PGlite locally), Playwright. No accounts and no AI APIs: scenarios and scoring are hand-written and deterministic.
 
 ## Run locally
 
 ```bash
 npm install
-env -u DATABASE_URL npm run dev
+env -u DATABASE_URL npm run dev   # http://127.0.0.1:3000
+npm run test:e2e                  # with the app running
 ```
 
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000).
-
-```bash
-npm run test:e2e
-```
-
-Playful crash report only. Not a binding partnership decision.
+<sub>Playful verdict only. Not a binding partnership decision.</sub>
