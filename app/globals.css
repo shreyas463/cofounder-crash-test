@@ -30,6 +30,8 @@ body {
 }
 
 button, input { font: inherit; color: inherit; }
+
+html { color-scheme: dark; }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
 
@@ -123,13 +125,27 @@ label.field {
   color: var(--muted);
 }
 
-input[type="text"] {
+input[type="text"],
+input:not([type]) {
   width: 100%;
   min-height: 48px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(240, 180, 41, 0.35);
   background: #0c1117;
+  color: var(--ink);
   padding: 10px 12px;
   font-size: 1rem;
+  outline: none;
+}
+
+input[type="text"]::placeholder,
+input:not([type])::placeholder {
+  color: #7f8c9b;
+}
+
+input[type="text"]:focus,
+input:not([type]):focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 2px rgba(240, 180, 41, 0.25);
 }
 
 .pack {

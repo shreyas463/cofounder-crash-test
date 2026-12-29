@@ -51,11 +51,11 @@ export default function HomePage() {
           <div className="card stack">
             <label className="field">
               Your name
-              <input value={name} maxLength={24} onChange={(e) => setName(e.target.value)} placeholder="Founder A" />
+              <input type="text" value={name} maxLength={24} onChange={(e) => setName(e.target.value)} placeholder="Founder A" autoComplete="nickname" />
             </label>
             <label className="field">
               Startup name, optional
-              <input value={startup} maxLength={40} onChange={(e) => setStartup(e.target.value)} placeholder="Stealth" />
+              <input type="text" value={startup} maxLength={40} onChange={(e) => setStartup(e.target.value)} placeholder="Stealth" />
             </label>
             <div className="stack">
               {PACKS.map((pack) => (

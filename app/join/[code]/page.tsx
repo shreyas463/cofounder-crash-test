@@ -73,7 +73,7 @@ export default function JoinPage() {
               <>
                 <label className="field">
                   Your name
-                  <input value={name} maxLength={24} onChange={(e) => setName(e.target.value)} placeholder="Founder B" />
+                  <input type="text" value={name} maxLength={24} onChange={(e) => setName(e.target.value)} placeholder="Founder B" autoComplete="nickname" />
                 </label>
                 <button className="btn ice" disabled={busy || !name.trim()} onClick={join}>
                   {busy ? "Buckling in…" : "Enter the ice corner"}
