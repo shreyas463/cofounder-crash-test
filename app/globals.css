@@ -497,7 +497,7 @@ input:not([type]):focus-visible {
 }
 @media (max-width: 420px) {
   .split { grid-template-columns: 1fr; }
-  .corner.ice { text-align: left; }
+  .split .corner.ice { text-align: left; }
   .scoreboard { gap: 6px; }
   .impact { min-width: 44px; }
   .impact b { font-size: 1.35rem; }
